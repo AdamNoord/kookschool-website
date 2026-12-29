@@ -1,0 +1,13 @@
+@* Markeert voorbeeldtekst tussen [vierkante haken] *@
+@if (Waarde.StartsWith('['))
+{
+    <mark>@Waarde</mark>
+}
+else
+{
+    @Waarde
+}
+
+@code {
+    [Parameter, EditorRequired] public string Waarde { get; set; } = "";
+}

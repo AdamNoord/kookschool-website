@@ -1,0 +1,64 @@
+@page "/"
+
+<PageTitle>@Gegevens.Naam</PageTitle>
+
+<header class="kop">
+    <div class="binnen">
+        <nav aria-label="Hoofdmenu">
+            <strong><Tekst Waarde="@Gegevens.Naam" /></strong>
+            <ul>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#uren">Uren</a></li>
+                <li><a href="#locatie">Locatie</a></li>
+            </ul>
+        </nav>
+        <div class="intro">
+            <div>
+                <h1>Samen koken, samen aan tafel</h1>
+                <p class="lead"><Tekst Waarde="@Gegevens.Introductie" /></p>
+                <a class="knop" href="#locatie">Plan je bezoek</a>
+            </div>
+            <section class="bon" id="menu" aria-labelledby="menu-kop">
+                <h2 id="menu-kop">Menu</h2>
+                <ul>
+                    @foreach (var item in Gegevens.Menu)
+                    {
+                        <li>
+                            <h3><Tekst Waarde="@item.Naam" /></h3>
+                            <span class="prijs"><Tekst Waarde="@item.Prijs" /></span>
+                            <p><Tekst Waarde="@item.Omschrijving" /></p>
+                        </li>
+                    }
+                </ul>
+            </section>
+        </div>
+    </div>
+</header>
+
+<main class="binnen praktisch">
+    <section id="uren" aria-labelledby="uren-kop">
+        <h2 id="uren-kop">Openingstijden</h2>
+        <table>
+            <tbody>
+                @foreach (var uur in Gegevens.Uren)
+                {
+                    <tr><th scope="row">@uur.Dag</th><td><Tekst Waarde="@uur.Tijden" /></td></tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <section id="locatie" class="locatie" aria-labelledby="locatie-kop">
+        <h2 id="locatie-kop">Locatie</h2>
+        <address>
+            <Tekst Waarde="@Gegevens.Naam" /><br />
+            <Tekst Waarde="@Gegevens.Plaats" /><br />
+            <Tekst Waarde="@Gegevens.Adres" />
+        </address>
+        <p>
+            E-mail: <a href="@($"mailto:{Gegevens.Email}")">@Gegevens.Email</a>
+        </p>
+    </section>
+</main>
+
+<footer><div class="binnen"><Tekst Waarde="@Gegevens.Naam" /></div></footer>

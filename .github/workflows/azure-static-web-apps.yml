@@ -1,0 +1,38 @@
+name: Deploy naar Azure Static Web Apps
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stop als er nog voorbeeldtekst staat
+        run: |
+          if grep -n '"\[' Gegevens.cs; then
+            echo "::error::Vervang eerst de voorbeeldtekst in Gegevens.cs"
+            exit 1
+          fi
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Bouw de site
+        run: dotnet publish Kookschool.csproj -c Release -o publish
+
+      - name: Zet de site live
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: publish/wwwroot
+          output_location: ""
+          skip_app_build: true
